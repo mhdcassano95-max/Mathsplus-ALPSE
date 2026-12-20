@@ -1,0 +1,224 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+
+% Langue et encodage
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+% Thème sobre et lisible à l'écran
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+% Numérotation uniforme en pied de page sur toutes les diapositives
+\setbeamertemplate{footline}{
+	\leavevmode%
+	\hbox{%
+		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+			\usebeamerfont{author in head/foot}\insertshortauthor
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+			\usebeamerfont{title in head/foot}\insertshorttitle
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+			\usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+			\insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+		\end{beamercolorbox}%
+	}%
+	\vskip0pt%
+}
+
+% Couleurs mathsplus
+\definecolor{mathsplusNavy}{HTML}{1B365D}
+\definecolor{mathsplusAccent}{HTML}{0E7490}
+\definecolor{mathsplusBg}{HTML}{F4F8FB}
+\definecolor{mathsplusWarnBg}{HTML}{FFFBEB}
+\definecolor{mathsplusWarnBorder}{HTML}{B45309}
+\definecolor{exempleRed}{HTML}{D9232E}
+
+\setbeamercolor{structure}{fg=mathsplusNavy}
+\setbeamercolor{frametitle}{bg=mathsplusNavy,fg=white}
+\setbeamercolor{title}{bg=mathsplusNavy,fg=white}
+\setbeamercolor{author in head/foot}{bg=mathsplusNavy,fg=white}
+\setbeamercolor{title in head/foot}{bg=mathsplusAccent,fg=white}
+\setbeamercolor{date in head/foot}{bg=mathsplusNavy,fg=white}
+
+% Informations de présentation
+\title[Méthode ALPSE — IPP]{Méthode ALPSE : Intégration par parties}
+\subtitle{Choisir $u(x)$ et $v'(x)$ avec rigueur}
+\author[MHD Cassano — mathsplus]{MHD Cassano — \textsf{mathsplus}}
+\institute{Terminale — Calcul intégral}
+\date{}
+
+% Boîte tcolorbox ALPSE
+\newtcolorbox{methodeALPSE}[1][Méthode ALPSE — Intégration par parties]{%
+	enhanced,
+	colback=mathsplusBg,
+	colframe=mathsplusNavy,
+	coltitle=white,
+	fonttitle=\bfseries\sffamily\small,
+	title={#1},
+	arc=2.5mm,
+	boxrule=0.8pt,
+	left=3mm,
+	right=3mm,
+	top=2mm,
+	bottom=2mm,
+	before skip=4pt,
+	after skip=4pt
+}
+
+% Boîte Exemple style image (bordure et bandeau rouge)
+\newtcolorbox{exempleALPSE}[1][Exemple]{%
+	enhanced,
+	colback=white,
+	colframe=exempleRed,
+	coltitle=white,
+	fonttitle=\bfseries,
+	title={#1},
+	arc=0pt,
+	boxrule=1.2pt,
+	left=3.5mm,
+	right=3.5mm,
+	top=2.5mm,
+	bottom=2.5mm,
+	before skip=2pt,
+	after skip=2pt
+}
+
+\begin{document}
+	
+	% --- Diapositive 1/7 : Titre ---
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	% --- Diapositive 2/7 : Encadré ALPSE & règle d'attribution ---
+	\begin{frame}{Repère ALPSE}
+		\begin{methodeALPSE}[Méthode ALPSE \hfill {\scriptsize\itshape Auteur : MHD Cassano — mathsplus}]
+			\small
+			Pour choisir $u(x)$ (à dériver) et $v'(x)$ (à primitiver) dans
+			\[
+			\int_a^b u(x)\,v'(x)\,\mathrm{d}x = \Big[u(x)\,v(x)\Big]_a^b - \int_a^b u'(x)\,v(x)\,\mathrm{d}x,
+			\]
+			appliquer l'ordre de priorité \textbf{ALPSE} :
+			\begin{columns}[T]
+				\column{0.48\textwidth}
+				\begin{itemize}
+					\item \textbf{A} — Arc ($\arcsin, \arccos, \arctan$)
+					\item \textbf{L} — Logarithmes ($\ln, \log$)
+					\item \textbf{P} — Polynômes ($x^n$)
+				\end{itemize}
+				\column{0.48\textwidth}
+				\begin{itemize}
+					\item \textbf{S} — Sinus / Cosinus ($\sin, \cos$)
+					\item \textbf{E} — Exponentielles ($e^x, a^x$)
+				\end{itemize}
+			\end{columns}
+			
+			\vspace{6pt}
+			\textbf{\textcolor{mathsplusAccent}{Règle d'attribution :}}
+			La \textbf{première fonction} qui apparaît dans \textbf{ALPSE} est pour $u(x)$ et la \textbf{seconde fonction} est pour $v'(x)$ suivant l'ordre chronologique.
+		\end{methodeALPSE}
+	\end{frame}
+	
+	% --- Diapositive 3/7 : Règle de contrôle sur une page dédiée ---
+	\begin{frame}{Règle de contrôle}
+		\begin{tcolorbox}[
+			enhanced,
+			colback=mathsplusWarnBg,
+			colframe=mathsplusWarnBorder,
+			boxrule=1pt,
+			arc=2.5mm,
+			left=4mm,
+			right=4mm,
+			top=4mm,
+			bottom=4mm
+			]
+			\large
+			\textbf{Règle de contrôle sur l'intégrale restante $\displaystyle\int_a^b u'(x)\,v(x)\,\mathrm{d}x$ :}
+			
+			\vspace{8pt}
+			\normalsize
+			Vérifier que l'intégrale restante est \textbf{plus simple} (baisse de degré, disparition de $\ln$, primitive immédiate)
+			\textbf{ou} qu'elle forme un \textbf{cycle exploitable} (ex. $\sin/\cos$ et $e^x$).
+			Sinon, inverser $u$ et $v'$ ou tester un changement de variable.
+		\end{tcolorbox}
+	\end{frame}
+	
+	% --- Diapositive 4/7 : Exemple 1 (1/2) ---
+	\begin{frame}{Exemple 1 (1/2)}
+		\begin{exempleALPSE}
+			\small
+			calculons l'intégration par partie suivant :
+			\[
+			J = \int_0^\pi x \cos x \, dx
+			\]
+			le polynôme qui apparaît en premier, $P$ avant $S$ suivant $ALPSE$ est posé en $u(x)$ et $\cos x$ la deuxième en $v'(x)$.
+			
+			On pose alors :
+			\[
+			J = \begin{cases}
+				u(x) = x & u'(x) = 1 \\
+				v'(x) = \cos x & v(x) = \sin x
+			\end{cases}
+			\]
+		\end{exempleALPSE}
+	\end{frame}
+	
+	% --- Diapositive 5/7 : Exemple 1 (2/2) ---
+	\begin{frame}{Exemple 1 (2/2)}
+		\begin{exempleALPSE}
+			\small
+			En appliquant la formule de l'IPP on obtient :
+			\begin{align*}
+				J &= [x \times \sin x]_0^\pi - \int_0^\pi 1 \times \sin x \, dx \\
+				&= [x \times \sin x]_0^\pi - [-\cos x]_0^\pi \\
+				&= [x \times \sin x]_0^\pi + [\cos x]_0^\pi \\
+				&= (\pi \times \sin \pi - 0) + (\cos \pi - \cos 0) \\
+				&= (0) + (-1 - 1) \\
+				J &= -2
+			\end{align*}
+		\end{exempleALPSE}
+	\end{frame}
+	
+	% --- Diapositive 6/7 : Exemple 2 (1/2) ---
+	\begin{frame}{Exemple 2 (1/2)}
+		\begin{exempleALPSE}
+			\small
+			calculons l'intégration par partie suivant :
+			\[
+			I = \int_1^e x \ln x \, dx
+			\]
+			le logarithme qui apparaît en premier, $L$ avant $P$ suivant $ALPSE$ est posé en $u(x)$ et $x$ la deuxième en $v'(x)$.
+			
+			On pose alors :
+			\[
+			I = \begin{cases}
+				u(x) = \ln x & u'(x) = \dfrac{1}{x} \\
+				v'(x) = x & v(x) = \dfrac{1}{2}x^2
+			\end{cases}
+			\]
+		\end{exempleALPSE}
+	\end{frame}
+	
+	% --- Diapositive 7/7 : Exemple 2 (2/2) ---
+	\begin{frame}{Exemple 2 (2/2)}
+		\begin{exempleALPSE}
+			\small
+			En appliquant la formule de l'IPP on obtient :
+			\begin{align*}
+				I &= \left[\frac{1}{2}x^2 \times \ln x\right]_1^e - \int_1^e \frac{1}{2}x^2 \times \frac{1}{x} \, dx \\
+				&= \left[\frac{1}{2}x^2 \ln x\right]_1^e - \frac{1}{2}\int_1^e x \, dx \\
+				&= \left(\frac{1}{2}e^2 \ln e - \frac{1}{2}\times 1^2 \ln 1\right) - \frac{1}{2}\left[\frac{x^2}{2}\right]_1^e \\
+				&= \left(\frac{e^2}{2} - 0\right) - \frac{1}{2}\left(\frac{e^2}{2} - \frac{1}{2}\right) \\
+				&= \frac{e^2}{2} - \frac{e^2}{4} + \frac{1}{4} \\
+				I &= \frac{e^2 + 1}{4}
+			\end{align*}
+		\end{exempleALPSE}
+	\end{frame}
+	
+\end{document}
